@@ -1,8 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Example with API and Dynamic Routes
+
+This is a Next.js example that demonstrates how to deploy a Next.js application on Vercel, including proper setup for API routes and dynamic routes to avoid 404 errors.
 
 ## Getting Started
 
-First, run the development server:
+First, install the dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+# or
+bun install
+```
+
+Then, run the development server:
 
 ```bash
 npm run dev
@@ -16,21 +30,91 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Basic Next.js setup with both Pages Router and App Router
+- API routes configuration (`pages/api/`)
+- Dynamic routes configuration (`pages/posts/[id].js`)
+- Catch-all API routes (`pages/api/data/[...slug].js`)
+- TypeScript configuration
+- Tailwind CSS integration
+- Routing configuration test script
 
-## Learn More
+## Folder Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+examples/nextjs/
+├── app/                  # App Router (Next.js 16+)
+│   ├── layout.tsx        # Root layout
+│   └── page.tsx          # Home page
+├── pages/                # Pages Router (compatible with Next.js 9+)
+│   ├── api/              # API routes
+│   │   ├── hello.js      # /api/hello endpoint
+│   │   └── data/         # Nested API routes
+│   │       └── [...slug].js  # /api/data/* catch-all
+│   └── posts/            # Dynamic routes
+│       └── [id].js       # /posts/:id dynamic route
+├── public/               # Static files
+└── ...                   # Configuration files
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This example includes API routes that work with both Next.js 9.x and 16.x:
 
-## Deploy on Vercel
+- `pages/api/hello.js` - Basic API endpoint at `/api/hello`
+- `pages/api/data/[...slug].js` - Catch-all API route at `/api/data/*`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Dynamic Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This example includes dynamic routes:
+
+- `pages/posts/[id].js` - Dynamic route at `/posts/:id`
+
+## Testing Routing Configuration
+
+Run the routing test script to verify your configuration:
+
+```bash
+node test-routing.js
+```
+
+## Common Issues and Solutions
+
+### 404 Errors for API Routes
+
+If you experience 404 errors for API routes:
+
+1. **Verify folder structure**: Ensure API routes are in `pages/api/`
+2. **Check file exports**: Make sure files export a default handler function
+3. **Version compatibility**: This setup works with Next.js 9.x and 16.x
+
+### 404 Errors for Dynamic Routes
+
+If you experience 404 errors for dynamic routes:
+
+1. **Check syntax**: Dynamic routes must use `[param].js` syntax
+2. **Verify location**: Files must be in the correct `pages/` subdirectory
+3. **Test locally**: Run `npm run dev` and test routes before deploying
+
+## Deployment
+
+To deploy this example on Vercel:
+
+```bash
+vercel
+```
+
+## Version Compatibility
+
+This example is configured to work with:
+
+- **Next.js 9.1.3+**: Uses Pages Router (`pages/` directory)
+- **Next.js 16.4.4+**: Supports both Pages Router and App Router
+
+## Additional Resources
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [API Routes Documentation](https://nextjs.org/docs/api-routes/introduction)
+- [Dynamic Routing Documentation](https://nextjs.org/docs/routing/dynamic-routes)
+- [API and Dynamic Routes Guide](API_AND_DYNAMIC_ROUTES.md)
